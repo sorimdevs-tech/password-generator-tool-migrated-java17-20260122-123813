@@ -20,7 +20,8 @@ public class PasswordGeneratorController {
     }
 
     @PostMapping
-    public String generatePassword(@RequestBody Characters characters){
+    public String generatePassword(@RequestBody Characters characters) {
+        Objects.requireNonNull(characters, "characters cannot be null");
         return passwordGeneratorService.generatePassword(characters);
     }
     
@@ -30,12 +31,14 @@ public class PasswordGeneratorController {
     }
 
     @PostMapping("/verifier")
-    public String strengthVerifier(@RequestBody Password password){
+    public String strengthVerifier(@RequestBody Password password) {
+        Objects.requireNonNull(password, "password cannot be null");
         return passwordGeneratorService.strengthVerifier(password);
     }
 
     @PostMapping("/mail")
-    public void sendToEmail(@RequestBody MailRequest mailRequest){
+    public void sendToEmail(@RequestBody MailRequest mailRequest) {
+        Objects.requireNonNull(mailRequest, "mailRequest cannot be null");
         mailService.sendingMail(mailRequest);
     }
 }

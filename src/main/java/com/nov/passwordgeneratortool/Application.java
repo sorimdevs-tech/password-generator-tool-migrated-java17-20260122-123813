@@ -18,6 +18,7 @@ public class Application {
         return new WebMvcConfigurer() {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
+        Objects.requireNonNull(registry, "registry cannot be null");
                 registry
                         .addMapping("/**")
                         .allowedMethods("*")

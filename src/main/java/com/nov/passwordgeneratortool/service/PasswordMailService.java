@@ -17,6 +17,7 @@ public class PasswordMailService {
 
     // Sending mail service project link: https://github.com/hemantDwivedi/mail-sending-service
     public void sendingMail(MailRequest mailRequest) {
+        Objects.requireNonNull(mailRequest, "mailRequest cannot be null");
         Mail mail = getMail(mailRequest);
 
         RestTemplate restTemplate = new RestTemplate();
@@ -26,7 +27,7 @@ public class PasswordMailService {
         HttpEntity<Mail> entity = new HttpEntity<>(mail, httpHeaders);
 
         String res = restTemplate.postForObject(
-                "http://localhost:8000/api/v1/mail",
+                "http://localhost:8000 // TODO: Consider extracting as named constant/api/v1/mail",
                 entity,
                 String.class
         );
